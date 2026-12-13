@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0B0E">
+
+  <title>FJForge Studios — Forjamos mundos en Roblox</title>
+  <meta name="description" content="Estudio independiente de juegos de Roblox. Creamos experiencias originales, arte propio y comunidades que no paran de jugar.">
+  <meta name="author" content="FJForge Studios">
+
+  <!-- Open Graph / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FJForge Studios">
+  <meta property="og:title" content="FJForge Studios — Forjamos mundos en Roblox">
+  <meta property="og:description" content="Experiencias originales en Roblox: mecánicas simples, arte propio y actualizaciones que no paran.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FJForge Studios — Forjamos mundos en Roblox">
+  <meta name="twitter:description" content="Experiencias originales en Roblox: mecánicas simples, arte propio y actualizaciones que no paran.">
+  <meta name="twitter:image" content="assets/img/og-image.jpg">
+
+  <!-- Favicons generados desde el logotipo -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FJForge Studios",
+    "description": "Estudio independiente de desarrollo de videojuegos en Roblox.",
+    "logo": "assets/img/brand-icon.png",
+    "email": "hola@fjforge.com",
+    "foundingDate": "2024",
+    "sameAs": []
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ======================================================================
+       NAVBAR
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="FJForge Studios, ir al inicio" data-i18n-aria="a11y.logo">
+        <img class="brand__mark" src="assets/img/brand-mark.png" alt="" width="414" height="344">
+        <img class="brand__word" src="assets/img/brand-wordmark.png" alt="FJForge Studios" width="500" height="154">
+      </a>
+
+      <nav class="nav__links" aria-label="Navegación principal" data-i18n-aria="a11y.mainNav">
+        <a class="nav__link is-active" href="#inicio" data-nav="inicio" data-i18n="nav.home">Inicio</a>
+        <a class="nav__link" href="#juegos" data-nav="juegos" data-i18n="nav.games">Juegos</a>
+        <a class="nav__link" href="#estudio" data-nav="estudio" data-i18n="nav.studio">La Forja</a>
+        <a class="nav__link" href="#devlogs" data-nav="devlogs" data-i18n="nav.devlogs">Devlogs</a>
+        <a class="nav__link" href="#comunidad" data-nav="comunidad" data-i18n="nav.community">Comunidad</a>
+      </nav>
+
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Seleccionar idioma" data-i18n-aria="a11y.lang">
+          <button class="lang__btn is-active" type="button" data-lang="es" aria-pressed="true">ES</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn--primary btn--sm nav__cta"
+           href="https://www.roblox.com/groups/00000000/FJForge-Studios"
+           data-link="group" target="_blank" rel="noopener noreferrer">
+          <span class="icon" data-icon="roblox" aria-hidden="true"></span>
+          <span data-i18n="nav.cta">Unirse al grupo</span>
+        </a>
+
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false"
+                aria-controls="mobile-nav" aria-label="Abrir menú de navegación">
+          <span class="nav__toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <nav class="mobile-nav__links" aria-label="Navegación móvil" data-i18n-aria="a11y.mobileNav">
+      <a class="mobile-nav__link" href="#inicio" data-nav-mobile><span>01</span><span data-i18n="nav.home">Inicio</span></a>
+      <a class="mobile-nav__link" href="#juegos" data-nav-mobile><span>02</span><span data-i18n="nav.games">Juegos</span></a>
+      <a class="mobile-nav__link" href="#estudio" data-nav-mobile><span>03</span><span data-i18n="nav.studio">La Forja</span></a>
+      <a class="mobile-nav__link" href="#devlogs" data-nav-mobile><span>04</span><span data-i18n="nav.devlogs">Devlogs</span></a>
+      <a class="mobile-nav__link" href="#comunidad" data-nav-mobile><span>05</span><span data-i18n="nav.community">Comunidad</span></a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <a class="btn btn--primary btn--block" href="https://www.roblox.com/groups/00000000/FJForge-Studios"
+         data-link="group" target="_blank" rel="noopener noreferrer">
+        <span class="icon" data-icon="roblox" aria-hidden="true"></span>
+        <span data-i18n="nav.cta">Unirse al grupo</span>
+      </a>
+      <div class="mobile-nav__socials" id="mobile-socials"></div>
+    </div>
+  </div>
+
+  <main id="contenido">
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__decor" aria-hidden="true">
+        <div class="hero__stripes hero__stripes--left"></div>
+        <div class="hero__stripes hero__stripes--right"></div>
+        <div class="hero__wedge"></div>
+        <div class="hero__glow"></div>
+        <div class="hero__grid"></div>
+      </div>
+      <canvas class="hero__sparks" id="sparks" aria-hidden="true"></canvas>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" data-reveal>
+            <span class="icon eyebrow__icon" data-icon="spark" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Estudio independiente de juegos de Roblox</span>
+          </p>
+
+          <h1 class="hero__title" data-reveal data-reveal-delay="70"
+              data-i18n-html="hero.title">FORJAMOS <br><span class="text-gradient">MUNDOS</span> QUE <br>ENGANCHAN.</h1>
+
+          <p class="hero__desc" data-reveal data-reveal-delay="140"
+             data-i18n="hero.description">Somos FJForge Studios. Diseñamos experiencias originales en Roblox donde cada partida se siente distinta: mecánicas simples, arte cuidado y actualizaciones que no paran.</p>
+
+          <div class="hero__actions" data-reveal data-reveal-delay="210">
+            <a class="btn btn--primary btn--lg" href="#juegos">
+              <span class="icon" data-icon="play" aria-hidden="true"></span>
+              <span data-i18n="hero.primary">Ver nuestros juegos</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://www.roblox.com/groups/00000000/FJForge-Studios"
+               data-link="group" target="_blank" rel="noopener noreferrer">
+              <span class="icon" data-icon="roblox" aria-hidden="true"></span>
+              <span data-i18n="hero.secondary">Unirse al grupo de Roblox</span>
+            </a>
+          </div>
+
+          <ul class="hero__trust" data-reveal data-reveal-delay="280">
+            <li><span class="icon" data-icon="check" aria-hidden="true"></span><span data-i18n="hero.trust1">Arte 3D propio en Blender</span></li>
+            <li><span class="icon" data-icon="check" aria-hidden="true"></span><span data-i18n="hero.trust2">Actualizaciones cada temporada</span></li>
+            <li><span class="icon" data-icon="check" aria-hidden="true"></span><span data-i18n="hero.trust3">Comunidad en el centro</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal data-reveal-delay="180">
+          <div class="hero-stage" id="hero-stage">
+            <div class="hero-stage__halo" aria-hidden="true"></div>
+            <img class="hero-stage__watermark" src="assets/img/brand-mark.png" alt="" aria-hidden="true" loading="lazy">
+
+            <div class="floating-chip floating-chip--live">
+              <span class="floating-chip__icon" aria-hidden="true"><span class="icon" data-icon="clock"></span></span>
+              <span class="floating-chip__text">
+                <strong data-i18n="hero.live">Muy pronto</strong>
+                <small data-i18n="hero.livePlayers">Lanzamiento en preparación</small>
+              </span>
+            </div>
+
+            <button class="play-card" type="button" data-open-game="balloon-royale"
+                    aria-label="Balloon Royale — ver detalles" data-i18n-aria="a11y.balloonCard">
+              <span class="play-card__bar">
+                <span class="play-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="play-card__url" data-i18n="hero.cardUrl">fjforge / balloon-royale</span>
+                <span class="play-card__live" data-i18n="hero.cardLive">PRONTO</span>
+              </span>
+              <span class="play-card__media">
+                <img src="assets/img/br-cover-640.jpg"
+                     srcset="assets/img/br-cover-640.jpg 640w, assets/img/br-cover-1280.jpg 1280w"
+                     sizes="(min-width: 1000px) 480px, (min-width: 640px) 60vw, 90vw"
+                     alt="Balloon Royale — FJForge Studios" width="1280" height="720" fetchpriority="high">
+                <span class="play-card__shine" aria-hidden="true"></span>
+                <span class="play-card__play" aria-hidden="true"><span class="icon" data-icon="play"></span></span>
+                <span class="play-card__cta">
+                  <span data-i18n="hero.cardCta">Ver detalles</span>
+                  <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+                </span>
+              </span>
+            </button>
+
+            <div class="floating-chip floating-chip--update">
+              <span class="floating-chip__icon" aria-hidden="true"><span class="icon" data-icon="spark"></span></span>
+              <span class="floating-chip__text">
+                <strong data-i18n="hero.update">3 arenas listas</strong>
+                <small data-i18n="hero.updateDetail">15 habilidades · Bots</small>
+              </span>
+            </div>
+
+            <span class="hero-stage__side" data-i18n="hero.sideLabel">EST. 2024 — FORJADO EN ROBLOX</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas -->
+      <div class="container stats-wrap">
+        <h2 class="sr-only" data-i18n="stats.eyebrow">La forja en números</h2>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         JUEGOS
+         ==================================================================== -->
+    <section class="section games" id="juegos" aria-labelledby="games-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow" data-reveal>
+              <span class="section-index" aria-hidden="true">01</span>
+              <span data-i18n="games.eyebrow">Vitrina de la forja</span>
+            </p>
+            <h2 class="section-title" id="games-title" data-reveal data-i18n="games.title">JUEGOS QUE SE JUEGAN SIN PARAR.</h2>
+          </div>
+          <p class="section-sub" data-reveal data-reveal-delay="80" data-i18n="games.description">Cada proyecto nace de una idea simple y obsesiva: que quieras una ronda más. Explora lo que ya está vivo y lo que se está forjando ahora mismo.</p>
+        </div>
+
+        <div class="filters" id="game-filters" role="group" aria-label="Filtrar juegos por estado" data-i18n-aria="games.filterLabel">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+            <span data-i18n="games.filterAll">Todos</span><span class="filter__count" data-filter-count="all">3</span>
+          </button>
+          <button class="filter" type="button" data-filter="available" aria-pressed="false">
+            <span data-i18n="games.filterAvailable">Disponibles</span><span class="filter__count" data-filter-count="available">0</span>
+          </button>
+          <button class="filter" type="button" data-filter="development" aria-pressed="false">
+            <span data-i18n="games.filterDevelopment">En desarrollo</span><span class="filter__count" data-filter-count="development">1</span>
+          </button>
+          <button class="filter" type="button" data-filter="upcoming" aria-pressed="false">
+            <span data-i18n="games.filterUpcoming">Próximamente</span><span class="filter__count" data-filter-count="upcoming">1</span>
+          </button>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+        <p class="games-empty" id="games-empty" hidden data-i18n="games.empty">No hay juegos con este filtro todavía.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOBRE EL ESTUDIO / LA FORJA
+         ==================================================================== -->
+    <section class="section about" id="estudio" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__intro">
+            <p class="eyebrow" data-reveal>
+              <span class="section-index" aria-hidden="true">02</span>
+              <span data-i18n="about.eyebrow">La forja</span>
+            </p>
+            <h2 class="section-title" id="about-title" data-reveal data-reveal-delay="60" data-i18n="about.title">PASIÓN POR EL DETALLE. OBSESIÓN POR LA PARTIDA.</h2>
+            <p class="about__text" data-reveal data-reveal-delay="120" data-i18n="about.p1">FJForge Studios nació con una idea sencilla: hacer juegos de Roblox que se sientan hechos a mano. Sin atajos, sin copiar tendencias y sin publicar algo de lo que no estemos orgullosos.</p>
+            <p class="about__text" data-reveal data-reveal-delay="170" data-i18n="about.p2">Prototipamos rápido, jugamos con la comunidad y pulimos hasta que la mecánica se siente inevitable. Modelamos en Blender, escribimos Luau y medimos cada decisión con una sola pregunta: ¿esto hace que la siguiente ronda sea mejor?</p>
+            <p class="about__signature" data-reveal data-reveal-delay="220" data-i18n="about.signature">— El equipo de FJForge</p>
+          </div>
+
+          <div class="pillars" id="pillars"></div>
+        </div>
+
+        <div class="pipeline" data-reveal>
+          <p class="pipeline__label">
+            <span class="icon" data-icon="anvil" aria-hidden="true"></span>
+            <span data-i18n="about.pipelineLabel">Del yunque al servidor</span>
+          </p>
+          <ol class="pipeline__track" id="pipeline"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEVLOGS
+         ==================================================================== -->
+    <section class="section devlogs" id="devlogs" aria-labelledby="devlogs-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow" data-reveal>
+              <span class="section-index" aria-hidden="true">03</span>
+              <span data-i18n="devlogs.eyebrow">Devlogs y novedades</span>
+            </p>
+            <h2 class="section-title" id="devlogs-title" data-reveal data-i18n="devlogs.title">LO ÚLTIMO QUE SALE DEL YUNQUE.</h2>
+          </div>
+          <p class="section-sub" data-reveal data-reveal-delay="80" data-i18n="devlogs.description">Parches, experimentos, arte y decisiones de diseño. Sin humo: lo que estamos construyendo y por qué.</p>
+        </div>
+
+        <div class="devlogs-grid" id="devlogs-grid"></div>
+
+        <div class="section-cta" data-reveal>
+          <a class="btn btn--ghost" href="https://discord.gg/XXXXXXXX" data-link="discord" target="_blank" rel="noopener noreferrer">
+            <span class="icon" data-icon="discord" aria-hidden="true"></span>
+            <span data-i18n="devlogs.viewAll">Ver todo en Discord</span>
+            <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         COMUNIDAD + RECLUTAMIENTO
+         ==================================================================== -->
+    <section class="section community" id="comunidad" aria-labelledby="community-title">
+      <div class="container">
+        <div class="community-panel">
+          <div class="community__intro">
+            <p class="eyebrow" data-reveal>
+              <span class="section-index" aria-hidden="true">04</span>
+              <span data-i18n="community.eyebrow">Comunidad</span>
+            </p>
+            <h2 class="section-title" id="community-title" data-reveal data-i18n="community.title">LA FORJA SE ENCIENDE EN EQUIPO.</h2>
+            <p class="community__text" data-reveal data-reveal-delay="70" data-i18n="community.description">Entra al grupo, pasa por Discord y entérate antes que nadie de pruebas cerradas, eventos y nuevas mecánicas. También publicamos avances y encuestas de diseño.</p>
+
+            <div class="community__counts" data-reveal data-reveal-delay="110">
+              <span class="count-chip">
+                <span class="icon" data-icon="users" aria-hidden="true"></span>
+                <strong data-i18n="community.chipGroup">Comunidad</strong>
+                <span data-i18n="community.chipGroupLabel">grupo y Discord</span>
+              </span>
+              <span class="count-chip">
+                <span class="live-dot" aria-hidden="true"></span>
+                <strong data-i18n="community.chipTests">Playtests</strong>
+                <span data-i18n="community.chipTestsLabel">antes del lanzamiento</span>
+              </span>
+            </div>
+
+            <div class="social-list" id="social-list" data-reveal data-reveal-delay="150"></div>
+          </div>
+
+          <div class="join-card" id="join-card" data-reveal data-reveal-delay="120">
+            <p class="eyebrow eyebrow--small" data-i18n="community.recruitEyebrow">Reclutamiento abierto</p>
+            <h3 class="join-card__title" data-i18n="community.recruitTitle">¿QUIERES FORJAR CON NOSOTROS?</h3>
+            <p class="join-card__text" data-i18n="community.recruitText">Buscamos builders, scripters, artistas 3D, animadores, diseñadores UI y creadores de contenido. Si te importa el detalle, queremos conocerte.</p>
+
+            <form class="join-form" id="join-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="field-name" data-i18n="community.formName">Nombre o alias</label>
+                  <input id="field-name" name="name" type="text" autocomplete="name"
+                         placeholder="Tu nombre en Roblox" data-i18n-placeholder="community.formNamePlaceholder">
+                  <span class="field__error" data-error-for="name"></span>
+                </div>
+                <div class="field">
+                  <label for="field-contact" data-i18n="community.formContact">Email o Discord</label>
+                  <input id="field-contact" name="contact" type="text" autocomplete="email"
+                         placeholder="tu@email.com o usuario#0000" data-i18n-placeholder="community.formContactPlaceholder">
+                  <span class="field__error" data-error-for="contact"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="field-role" data-i18n="community.formRole">¿Qué rol te interesa?</label>
+                <div class="role-chips" id="role-chips" aria-label="¿Qué rol te interesa?" data-i18n-aria="community.formRole"></div>
+                <select id="field-role" name="role">
+                  <option value="">Selecciona un rol</option>
+                </select>
+                <span class="field__error" data-error-for="role"></span>
+              </div>
+
+              <div class="field">
+                <label for="field-message" data-i18n="community.formMessage">Cuéntanos qué has hecho</label>
+                <textarea id="field-message" name="message" rows="4"
+                          placeholder="Portfolio, experiencia, un proyecto que te enorgullezca…" data-i18n-placeholder="community.formMessagePlaceholder"></textarea>
+                <span class="field__error" data-error-for="message"></span>
+              </div>
+
+              <button class="btn btn--primary btn--block" type="submit" id="join-submit">
+                <span data-i18n="community.formSubmit">Enviar candidatura</span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </button>
+
+              <p class="form-privacy">
+                <span class="icon" data-icon="shield" aria-hidden="true"></span>
+                <span data-i18n="community.formPrivacy">Solo usamos tus datos para responder a tu candidatura. Nada de spam.</span>
+              </p>
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="footer__decor" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#inicio" aria-label="FJForge Studios, ir al inicio" data-i18n-aria="a11y.logo">
+            <img class="brand__mark" src="assets/img/brand-mark.png" alt="" width="414" height="344" loading="lazy">
+            <img class="brand__word" src="assets/img/brand-wordmark.png" alt="FJForge Studios" width="500" height="154" loading="lazy">
+          </a>
+          <p class="footer__tagline" data-i18n="footer.tagline">Estudio independiente de juegos de Roblox. Forjamos experiencias que se juegan una ronda más.</p>
+          <div class="footer__socials" id="footer-socials"></div>
+        </div>
+
+        <nav class="footer__col" aria-label="Estudio" data-i18n-aria="footer.navTitle">
+          <h4 data-i18n="footer.navTitle">Estudio</h4>
+          <a href="#inicio" data-i18n="nav.home">Inicio</a>
+          <a href="#juegos" data-i18n="nav.games">Juegos</a>
+          <a href="#estudio" data-i18n="nav.studio">La Forja</a>
+          <a href="#devlogs" data-i18n="nav.devlogs">Devlogs</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Comunidad" data-i18n-aria="footer.communityTitle">
+          <h4 data-i18n="footer.communityTitle">Comunidad</h4>
+          <a href="https://www.roblox.com/groups/00000000/FJForge-Studios" data-link="group" target="_blank" rel="noopener noreferrer">Roblox Group</a>
+          <a href="https://discord.gg/XXXXXXXX" data-link="discord" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://www.youtube.com/@fjforge" data-link="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://x.com/fjforge" data-link="x" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Legal" data-i18n-aria="footer.legalTitle">
+          <h4 data-i18n="footer.legalTitle">Legal</h4>
+          <button type="button" data-legal="legal" data-i18n="footer.legalNotice">Aviso legal</button>
+          <button type="button" data-legal="privacy" data-i18n="footer.privacy">Privacidad</button>
+          <button type="button" data-legal="privacy" data-i18n="footer.cookies">Cookies</button>
+          <a href="mailto:hola@fjforge.com">Contacto</a>
+        </nav>
+      </div>
+
+      <p class="footer__disclaimer" data-i18n="footer.disclaimer">FJForge Studios es un estudio independiente y no está afiliado, patrocinado ni respaldado oficialmente por Roblox Corporation. Roblox y el logotipo de Roblox son marcas registradas de Roblox Corporation.</p>
+
+      <div class="footer__bottom">
+        <p id="copyright" data-i18n="footer.copyright">© 2026 FJForge Studios. Todos los derechos reservados.</p>
+        <p class="footer__made" data-i18n="footer.madeWith">Hecho con Luau, Blender y demasiado café.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Volver arriba -->
+  <a class="to-top" id="to-top" href="#inicio" aria-label="Volver arriba" data-i18n-aria="a11y.backTop">
+    <span class="icon" data-icon="arrowUp" aria-hidden="true"></span>
+  </a>
+
+  <!-- Aviso flotante -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       MODALES
+       ====================================================================== -->
+  <dialog class="modal" id="game-modal" aria-labelledby="game-modal-title">
+    <button class="modal__close" type="button" data-close-modal aria-label="Cerrar">
+      <span class="icon" data-icon="close" aria-hidden="true"></span>
+    </button>
+    <div class="modal__body" id="game-modal-content"></div>
+  </dialog>
+
+  <dialog class="modal modal--article" id="devlog-modal" aria-labelledby="devlog-modal-title">
+    <button class="modal__close" type="button" data-close-modal aria-label="Cerrar">
+      <span class="icon" data-icon="close" aria-hidden="true"></span>
+    </button>
+    <div class="modal__body" id="devlog-modal-content"></div>
+  </dialog>
+
+  <dialog class="modal modal--legal" id="legal-modal" aria-labelledby="legal-modal-title">
+    <button class="modal__close" type="button" data-close-modal aria-label="Cerrar">
+      <span class="icon" data-icon="close" aria-hidden="true"></span>
+    </button>
+    <div class="modal__body" id="legal-modal-content"></div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Este sitio necesita JavaScript para mostrar el catálogo de juegos y los devlogs. Actívalo para ver la forja completa.</div>
+  </noscript>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
