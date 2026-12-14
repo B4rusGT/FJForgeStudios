@@ -4,7 +4,7 @@ Sitio oficial de **FJForge Studios** construido en HTML, CSS y JavaScript puro.
 Sin frameworks, sin build step, sin dependencias externas: abre `index.html` y funciona.
 
 ```
-web/
+(raíz del repo)
 ├── index.html              Estructura y contenido semántico
 ├── assets/
 │   ├── css/styles.css      Todo el diseño y las animaciones
@@ -109,10 +109,9 @@ Para **añadir un juego**: copia un objeto completo, cambia el `id`, el `order` 
 los textos. La parrilla se recoloca sola. Los filtros cuyo estado no tenga
 ningún juego se ocultan automáticamente.
 
-> **Estado actual:** Balloon Royale está terminado pero todavía **no publicado**,
-> así que aparece como «Muy pronto» y su CTA lleva a Discord. Cuando se publique,
-> cambia `status` a `"available"`, el `release` a «Disponible ahora» y
-> `primaryHref` a la URL real de Roblox.
+> **Estado actual:** Balloon Royale está **publicado** (13-12-2026): aparece como
+> «Disponible ahora» y su botón principal es «Jugar en Roblox». Falta poner en
+> `primaryHref` la URL real del juego en Roblox.
 
 ### 2.4 Devlogs, pilares, pipeline y roles
 

@@ -50,7 +50,7 @@ const CONFIG = {
      icon: eye | gamepad | users | bolt
      ------------------------------------------------------------------------ */
   stats: [
-    { id: "games", value: 2, format: "plain", suffix: "", icon: "gamepad", label: { es: "Juegos en la forja", en: "Games in the forge" } },
+    { id: "games", value: 1, format: "plain", suffix: "", icon: "gamepad", label: { es: "Juego publicado", en: "Game released" } },
     { id: "arenas", value: 3, format: "plain", suffix: "", icon: "globe", label: { es: "Arenas terminadas", en: "Finished arenas" } },
     { id: "abilities", value: 15, format: "plain", suffix: "", icon: "bolt", label: { es: "Habilidades jugables", en: "Playable abilities" } },
     { id: "players", value: 6, format: "plain", suffix: "", icon: "users", label: { es: "Jugadores por partida", en: "Players per match" } },
@@ -67,7 +67,7 @@ const CONFIG = {
     {
       id: "balloon-royale",
       name: "Balloon Royale",
-      status: "development",
+      status: "available",
       featured: true,
       order: 1,
       accent: "#FF2D95",
@@ -87,7 +87,7 @@ const CONFIG = {
         es: "Balloon Royale es un battle royale de fiesta para 6 jugadores sobre islas flotantes. Elige tu globo, empuja a los demás al vacío y sobrevive mientras la arena se encoge o se derrumba. Tres escenarios se alternan en cada ronda —isla clásica, archipiélago de caramelo y templo en ruinas—, hay tres tipos de globo, 15 habilidades ligadas a las skins y bots para completar las partidas. Incluye tutorial, lobby con cápsulas y taquilla, misiones, racha diaria, Burbujas y pase de temporada. Todo el arte 3D está modelado en Blender.",
         en: "Balloon Royale is a 6-player party battle royale set on floating islands. Pick your balloon, knock everyone else into the void, and survive as the arena shrinks or collapses. Three stages rotate every round — classic island, candy archipelago, and ruined temple — with three balloon types, 15 skin-linked abilities, and bots to fill matches. It includes a tutorial, a lobby with capsules and a locker, quests, daily streaks, Bubbles, and a seasonal pass. All 3D art is modeled in Blender.",
       },
-      badges: [{ es: "Muy pronto", en: "Coming soon" }],
+      badges: [{ es: "Nuevo", en: "New" }],
       metrics: [
         { value: "3", label: { es: "Arenas", en: "Arenas" } },
         { value: "15", label: { es: "Habilidades", en: "Abilities" } },
@@ -117,9 +117,9 @@ const CONFIG = {
         { src: "assets/img/br-gallery-2-1280.jpg", alt: { es: "Arena flotante con globos de agua", en: "Floating arena with water balloons" } },
         { src: "assets/img/br-gallery-3-1280.jpg", alt: { es: "Balloon Royale: Last Balloon Standing", en: "Balloon Royale: Last Balloon Standing" } },
       ],
-      release: { es: "Muy pronto", en: "Coming soon" },
-      primaryCta: { es: "Seguir el desarrollo", en: "Follow development" },
-      primaryHref: "https://discord.gg/XXXXXXXX", // REEMPLAZAR
+      release: { es: "Disponible ahora", en: "Out now" },
+      primaryCta: { es: "Jugar en Roblox", en: "Play on Roblox" },
+      primaryHref: "https://www.roblox.com/games/0000000000/Balloon-Royale", // REEMPLAZAR por la URL real del juego
       secondaryHref: "https://www.roblox.com/groups/00000000/FJForge-Studios", // REEMPLAZAR
     },
     {
@@ -262,6 +262,46 @@ const CONFIG = {
      ------------------------------------------------------------------------ */
   devlogs: [
     {
+      id: "balloon-royale-launch",
+      date: { es: "13 DIC 2026", en: "DEC 13, 2026" },
+      tag: { es: "Lanzamiento", en: "Launch" },
+      readTime: { es: "2 min de lectura", en: "2 min read" },
+      title: {
+        es: "¡Balloon Royale ya está disponible en Roblox!",
+        en: "Balloon Royale is out now on Roblox!",
+      },
+      excerpt: {
+        es: "Tres arenas, quince habilidades y un solo globo en pie. Nuestro primer juego ya se puede jugar gratis en Roblox.",
+        en: "Three arenas, fifteen abilities, and only one balloon left standing. Our first game is now free to play on Roblox.",
+      },
+      cover: "assets/img/br-gallery-4-1280.jpg",
+      featured: true,
+      highlights: {
+        es: [
+          "Gratis para jugar en PC, móvil, tablet y consola.",
+          "3 arenas que rotan, 3 tipos de globo y 15 habilidades.",
+          "Primera actualización en camino: cuéntanos qué quieres ver.",
+        ],
+        en: [
+          "Free to play on PC, mobile, tablet, and console.",
+          "3 rotating arenas, 3 balloon types, and 15 abilities.",
+          "First update on the way: tell us what you want to see.",
+        ],
+      },
+      body: {
+        es: [
+          "Después de meses en la forja, Balloon Royale ya está publicado en Roblox. Entra, elige tu globo y empuja a todos al vacío antes de que la plataforma desaparezca bajo tus pies.",
+          "El lanzamiento incluye las tres arenas (isla clásica, archipiélago de caramelo y templo en ruinas), los tres tipos de globo, las 15 habilidades, el tutorial, el lobby con cápsulas y taquilla, misiones, racha diaria y pase de temporada.",
+          "Estos primeros días son clave: estamos leyendo cada comentario y preparando la primera actualización con correcciones y novedades. Si encuentras un bug o tienes una idea, únete al grupo de Roblox o a nuestro Discord.",
+        ],
+        en: [
+          "After months in the forge, Balloon Royale is now live on Roblox. Jump in, pick your balloon, and push everyone into the void before the platform disappears beneath your feet.",
+          "Launch includes all three arenas (classic island, candy archipelago, and ruined temple), the three balloon types, 15 abilities, the tutorial, the lobby with capsules and a locker, quests, daily streaks, and a seasonal pass.",
+          "These first days matter most: we're reading every comment and preparing the first update with fixes and new content. If you find a bug or have an idea, join the Roblox group or our Discord.",
+        ],
+      },
+    },
+    {
       id: "roll-a-mutant-prototype",
       date: { es: "12 NOV 2026", en: "NOV 12, 2026" },
       tag: { es: "En desarrollo", en: "In development" },
@@ -275,7 +315,7 @@ const CONFIG = {
         en: "Rolls, rarities, and a pity curve that respects your time. Here's how our next simulator is taking shape.",
       },
       cover: "roll",
-      featured: true,
+      featured: false,
       highlights: {
         es: [
           "Una tirada, una mutación y una decisión: el núcleo ya se juega.",
@@ -357,34 +397,6 @@ const CONFIG = {
         ],
       },
     },
-    {
-      id: "testers",
-      date: { es: "28 SEP 2026", en: "SEP 28, 2026" },
-      tag: { es: "Comunidad", en: "Community" },
-      readTime: { es: "2 min de lectura", en: "2 min read" },
-      title: {
-        es: "Buscamos testers para la próxima ronda cerrada",
-        en: "We're looking for testers for the next closed round",
-      },
-      excerpt: {
-        es: "30 plazas, una hora de juego y un formulario corto. No hace falta experiencia previa en QA: hacen falta ojos frescos.",
-        en: "30 spots, one hour of play, and a short form. No prior QA experience needed: we need fresh eyes.",
-      },
-      cover: "community",
-      featured: false,
-      body: {
-        es: [
-          "Estamos abriendo 30 plazas para probar la próxima ronda cerrada de Balloon Royale. Buscamos jugadores que disfruten explicando qué falla, no solo ganando. Los testers recibirán un rol exclusivo en Discord y acceso anticipado a las arenas nuevas.",
-          "La sesión será de una hora, con un formulario corto al final. No necesitas experiencia previa en QA: necesitamos ojos frescos y ganas de romper cosas.",
-          "Apúntate desde el formulario de comunidad o escríbenos por Discord. Si no entras esta vez, te avisaremos en la siguiente.",
-        ],
-        en: [
-          "We're opening 30 spots to test the next closed Balloon Royale round. We're looking for players who enjoy explaining what breaks, not just winning. Testers get an exclusive Discord role and early access to new arenas.",
-          "The session runs for one hour, with a short form at the end. No prior QA experience needed: we need fresh eyes and a willingness to break things.",
-          "Sign up through the community form or message us on Discord. If you don't get in this time, we'll let you know about the next one.",
-        ],
-      },
-    },
   ],
 
   /* ------------------------------------------------------------------------
@@ -452,13 +464,13 @@ const CONFIG = {
         trust1: "Arte 3D propio en Blender",
         trust2: "Actualizaciones cada temporada",
         trust3: "Comunidad en el centro",
-        live: "Muy pronto",
-        livePlayers: "Lanzamiento en preparación",
-        update: "3 arenas listas",
+        live: "¡Ya disponible!",
+        livePlayers: "Balloon Royale en Roblox",
+        update: "Lanzado el 13 DIC",
         updateDetail: "15 habilidades · Bots",
         sideLabel: "EST. 2024 — FORJADO EN ROBLOX",
         cardCta: "Ver detalles",
-        cardLive: "PRONTO",
+        cardLive: "EN VIVO",
         cardUrl: "fjforge / balloon-royale",
       },
       stats: {
@@ -627,13 +639,13 @@ const CONFIG = {
         trust1: "In-house 3D art in Blender",
         trust2: "Seasonal updates",
         trust3: "Community at the core",
-        live: "Coming soon",
-        livePlayers: "Launch in preparation",
-        update: "3 arenas ready",
+        live: "Out now!",
+        livePlayers: "Balloon Royale on Roblox",
+        update: "Launched Dec 13",
         updateDetail: "15 abilities · Bots",
         sideLabel: "EST. 2024 — FORGED ON ROBLOX",
         cardCta: "See details",
-        cardLive: "SOON",
+        cardLive: "LIVE",
         cardUrl: "fjforge / balloon-royale",
       },
       stats: {
