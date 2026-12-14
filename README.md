@@ -6,11 +6,15 @@ Sin frameworks, sin build step, sin dependencias externas: abre `index.html` y f
 ```
 (raíz del repo)
 ├── index.html              Estructura y contenido semántico
+├── 404.html                Página de error propia
+├── robots.txt / sitemap.xml  SEO
+├── vercel.json             Sitio estático + caché + cabeceras de seguridad (CSP, HSTS…)
 ├── assets/
 │   ├── css/styles.css      Todo el diseño y las animaciones
 │   ├── js/config.js        ⭐ ÚNICO archivo que necesitas editar
-│   ├── js/main.js          Lógica del sitio (i18n, modales, formulario…)
-│   └── img/                Logo, favicons, portadas y arte provisional
+│   ├── js/main.js          Lógica del sitio (i18n, modales, filtros…)
+│   ├── fonts/              Anton y Manrope en .woff2 (servidas en local)
+│   └── img/                Logo, favicons, portadas (WebP) y arte provisional
 └── README.md               Este archivo
 ```
 
@@ -20,8 +24,7 @@ Sin frameworks, sin build step, sin dependencias externas: abre `index.html` y f
 
 **Opción A — doble clic**
 
-Abre `web/index.html` directamente en el navegador. Todo funciona igual salvo los
-`fetch` del formulario (que necesitan un servidor).
+Abre `index.html` directamente en el navegador.
 
 **Opción B — servidor local (recomendado)**
 
@@ -29,7 +32,7 @@ Desde la raíz del repo:
 
 ```powershell
 node --version                # Node 18+ debe estar instalado
-npx serve web                 # o: npx http-server web
+npx serve .                   # o: npx http-server .
 ```
 
 Luego abre la URL que imprima la consola (normalmente `http://localhost:3000`).
@@ -41,7 +44,7 @@ Luego abre la URL que imprima la consola (normalmente `http://localhost:3000`).
 
 ## 2. Editar el contenido
 
-**Todo el contenido editable vive en `web/assets/js/config.js`.**
+**Todo el contenido editable vive en `assets/js/config.js`.**
 No necesitas tocar el HTML ni el CSS para cambiar textos, juegos o enlaces.
 
 ### 2.1 Marca y enlaces
@@ -59,7 +62,6 @@ links: {
   youtube:       "...",        // ← REEMPLAZAR
   x:             "...",        // ← REEMPLAZAR
   tiktok:        "...",        // ← REEMPLAZAR
-  formEndpoint:  "",           // ← REEMPLAZAR (opcional, ver §3)
 },
 ```
 
@@ -113,14 +115,13 @@ ningún juego se ocultan automáticamente.
 > «Disponible ahora» y su botón principal es «Jugar en Roblox». Falta poner en
 > `primaryHref` la URL real del juego en Roblox.
 
-### 2.4 Devlogs, pilares, pipeline y roles
+### 2.4 Devlogs, pilares y pipeline
 
 - `devlogs`: artículos del modal. `cover` acepta una ruta de imagen **o** una de
   las variantes CSS `"roll"`, `"art"`, `"community"`. `highlights` (opcional) añade
   viñetas extra solo en la tarjeta destacada.
 - `pillars`: los 4 pilares de «La Forja» (`icon` + título + texto).
 - `strings.es.about.steps` / `strings.en.about.steps`: pasos del pipeline.
-- `roles`: chips y opciones del formulario de reclutamiento.
 
 ### 2.5 Textos ES / EN
 
@@ -130,26 +131,9 @@ cambia de idioma al instante y recuerda la elección en `localStorage`.
 
 ---
 
-## 3. Formulario de reclutamiento
+## 3. Datos que faltan por sustituir
 
-Por defecto el formulario **no envía datos a ningún servidor**: valida los campos
-y abre el cliente de correo con la candidatura ya redactada (`mailto:`).
-
-Para recibir las candidaturas en un servicio externo:
-
-1. Crea un formulario en [Formspree](https://formspree.io), [Getform](https://getform.io),
-   [Basin](https://usebasin.com) o similar.
-2. Pega la URL del endpoint en `CONFIG.links.formEndpoint`.
-3. Listo: el sitio hará `POST` en JSON con
-   `{ name, contact, role, message, lang, source }`.
-
-Si el endpoint está vacío o sigue siendo un placeholder, se usa `mailto:`.
-
----
-
-## 4. Datos que faltan por sustituir
-
-Busca `REEMPLAZAR` en `web/assets/js/config.js` (o usa `Ctrl + F`) y completa:
+Busca `REEMPLAZAR` en `assets/js/config.js` (o usa `Ctrl + F`) y completa:
 
 | Dónde | Qué falta |
 | --- | --- |
@@ -157,31 +141,25 @@ Busca `REEMPLAZAR` en `web/assets/js/config.js` (o usa `Ctrl + F`) y completa:
 | `links.robloxGroup` | URL del grupo de Roblox (ID de grupo). |
 | `links.robloxProfile` | URL del perfil/usuario del estudio. |
 | `links.discord` | Invitación de Discord. |
-| `links.youtube` | Canal de YouTube. |
-| `links.x` | Cuenta de X. |
-| `links.tiktok` | Cuenta de TikTok. |
-| `links.formEndpoint` | Endpoint del formulario (opcional). |
-| `games[0].primaryHref` | Discord para seguir el desarrollo de **Balloon Royale** (aún no publicado). |
 | `games[0].secondaryHref` | URL del grupo de Roblox. |
-| `games[1].primaryHref` | Discord para **Roll a Mutant**. |
-| `games[1].secondaryHref` | Discord (segundo CTA). |
-| `socials[*].href` | Repetir los enlaces sociales reales. |
-| `games[*].metrics` | Métricas reales por juego (las actuales salen del estado de Balloon Royale). |
+| `games[1].primaryHref` / `secondaryHref` | Discord para **Roll a Mutant**. |
+| `socials[*].href` | Roblox Group y Discord cuando existan. |
 
-Extra opcional: sustituye `web/assets/img/og-image.jpg` (1200×630) por una
-imagen social definitiva y actualiza las URLs absolutas de `og:image` /
-`twitter:image` en `index.html` cuando tengas dominio.
+Ya configurados: juego de Balloon Royale en Roblox, YouTube e Instagram.
+
+Si cambias de dominio, actualiza la URL `https://fjforgestudios.vercel.app` en
+`index.html` (canonical, Open Graph, JSON-LD), `robots.txt` y `sitemap.xml`.
 
 ---
 
-## 5. Logo y favicons
+## 4. Logo y favicons
 
-Los archivos ya están listos en `web/assets/img/`:
+Los archivos ya están listos en `assets/img/`:
 
 | Archivo | Uso |
 | --- | --- |
-| `brand-mark.png` | Isotipo (navbar y footer). |
-| `brand-wordmark.png` | Logotipo textual. |
+| `brand-mark.webp` | Isotipo (navbar y footer). |
+| `brand-wordmark.webp` | Logotipo textual. |
 | `brand-lockup.png` | Lockup completo (hero y redes). |
 | `brand-icon.png` | Icono cuadrado. |
 | `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | Favicons. |
@@ -192,7 +170,7 @@ manteniendo los mismos nombres y medidas; no hace falta tocar el código.
 
 ---
 
-## 6. Paleta y tipografía
+## 5. Paleta y tipografía
 
 Definidas como variables CSS al inicio de `assets/css/styles.css`:
 
@@ -205,38 +183,41 @@ Definidas como variables CSS al inicio de `assets/css/styles.css`:
 --text: #f4f1ea;      /* crema          */
 ```
 
-Tipografías: **Anton** (títulos, carga desde Google Fonts) y **Manrope**
-(cuerpo, con fallback al sistema). Para funcionar 100 % offline, descarga ambas
-y sirve los `.woff2` en local cambiando el `<link>` de `index.html` por un
-`@font-face` en el CSS.
+Tipografías: **Anton** (títulos) y **Manrope** (cuerpo), servidas en local desde
+`assets/fonts/` con `@font-face` (licencia SIL OFL incluida). No hay peticiones a
+Google Fonts: más rápido, sin cookies de terceros y compatible con la CSP.
 
 ---
 
-## 7. Desplegar
+## 6. Desplegar
 
-Es un sitio estático: sube la carpeta `web/` completa a cualquier hosting.
+Está desplegado en **Vercel** desde la rama `main` de GitHub: cada push publica
+automáticamente. `vercel.json` declara el proyecto como sitio estático
+(`framework: null`, sin build), así que no necesita `package.json`.
 
-- **Netlify / Vercel / Cloudflare Pages**: arrastra `web/` o conecta el repo y
-  usa `web` como *publish directory*. Sin comando de build.
-- **GitHub Pages**: publica la rama con `web/` como raíz, o mueve su contenido a
-  `docs/` y activa Pages desde ahí.
-- **Roblox/otro hosting**: sirve `index.html` como documento por defecto.
-
-Recuerda actualizar `og:image` y `canonical` en `index.html` con el dominio final.
+> ⚠️ No añadas un `main.js`, `index.js` o `server.js` en la raíz: Vercel podría
+> volver a tratar el proyecto como servidor de Node.
 
 ---
 
-## 8. Accesibilidad y rendimiento
+## 7. Accesibilidad y rendimiento
 
 - Skip link, navegación por teclado, `aria-*` en menús, filtros y modales.
 - Modales nativos `<dialog>` con cierre por `Esc` y clic en el fondo.
 - `prefers-reduced-motion` desactiva chispas, parallax, contadores y reveals.
-- Imágenes con `width`/`height`, `loading="lazy"` y `srcset` en la portada.
+- Imágenes WebP con `width`/`height`, `loading="lazy"`, `srcset` y la portada
+  precargada con `fetchpriority="high"`.
+- Fuentes locales precargadas; scripts con `defer`.
+- Contraste de texto WCAG AA (≥ 4,5:1) en todas las superficies.
+- SEO: canonical, `hreflang`, Open Graph y Twitter con URLs absolutas, JSON-LD
+  (`Organization`, `WebSite`, `VideoGame`), `robots.txt`, `sitemap.xml` y 404 propio.
+- Seguridad: CSP estricta (`script-src 'self'`), HSTS, `X-Frame-Options`,
+  `nosniff`, `Referrer-Policy` y `Permissions-Policy`.
 - Sin librerías: un solo CSS y dos JS pequeños. Listo para Lighthouse.
 
 ---
 
-## 9. Créditos y aviso
+## 8. Créditos y aviso
 
 Sitio y arte de **FJForge Studios**. Roblox es una marca de Roblox Corporation.
 FJForge Studios es un estudio independiente y no está afiliado, patrocinado ni

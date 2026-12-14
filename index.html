@@ -6,19 +6,30 @@
   <meta name="theme-color" content="#0A0B0E">
 
   <title>FJForge Studios — Forjamos mundos en Roblox</title>
-  <meta name="description" content="Estudio independiente de juegos de Roblox. Creamos experiencias originales, arte propio y comunidades que no paran de jugar.">
+  <meta name="description" content="Estudio independiente de juegos de Roblox. Creamos experiencias originales, arte propio y Balloon Royale, nuestro battle royale de globos, ya disponible.">
   <meta name="author" content="FJForge Studios">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://fjforgestudios.vercel.app/">
+  <link rel="alternate" hreflang="es" href="https://fjforgestudios.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://fjforgestudios.vercel.app/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://fjforgestudios.vercel.app/">
 
   <!-- Open Graph / redes -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fjforgestudios.vercel.app/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="FJForge Studios">
   <meta property="og:title" content="FJForge Studios — Forjamos mundos en Roblox">
   <meta property="og:description" content="Experiencias originales en Roblox: mecánicas simples, arte propio y actualizaciones que no paran.">
-  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image" content="https://fjforgestudios.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FJForge Studios — Balloon Royale">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FJForge Studios — Forjamos mundos en Roblox">
   <meta name="twitter:description" content="Experiencias originales en Roblox: mecánicas simples, arte propio y actualizaciones que no paran.">
-  <meta name="twitter:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:image" content="https://fjforgestudios.vercel.app/assets/img/og-image.jpg">
 
   <!-- Favicons generados desde el logotipo -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
@@ -26,24 +37,80 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <!-- Tipografía -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/br-cover-640.webp"
+        imagesrcset="assets/img/br-cover-640.webp 640w, assets/img/br-cover-1280.webp 1280w"
+        imagesizes="(min-width: 1000px) 480px, (min-width: 640px) 60vw, 90vw" fetchpriority="high">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <!-- Datos estructurados -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "FJForge Studios",
-    "description": "Estudio independiente de desarrollo de videojuegos en Roblox.",
-    "logo": "assets/img/brand-icon.png",
-    "email": "hola@fjforge.com",
-    "foundingDate": "2024",
-    "sameAs": ["https://www.youtube.com/@FJForgeStudios", "https://www.instagram.com/fjforge_studios/", "https://www.roblox.com/es/games/137413547380657/Balloon-Royale"]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fjforgestudios.vercel.app/#org",
+      "name": "FJForge Studios",
+      "url": "https://fjforgestudios.vercel.app/",
+      "logo": "https://fjforgestudios.vercel.app/assets/img/brand-icon.png",
+      "description": "Estudio independiente de desarrollo de videojuegos en Roblox.",
+      "foundingDate": "2024",
+      "email": "hola@fjforge.com",
+      "sameAs": [
+        "https://www.youtube.com/@FJForgeStudios",
+        "https://www.instagram.com/fjforge_studios/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fjforgestudios.vercel.app/#web",
+      "url": "https://fjforgestudios.vercel.app/",
+      "name": "FJForge Studios",
+      "inLanguage": [
+        "es",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://fjforgestudios.vercel.app/#org"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Balloon Royale",
+      "url": "https://www.roblox.com/es/games/137413547380657/Balloon-Royale",
+      "image": "https://fjforgestudios.vercel.app/assets/img/br-cover-1280.webp",
+      "description": "Battle royale de fiesta para 6 jugadores: empuja a los rivales con globos mientras la plataforma flotante se encoge.",
+      "genre": [
+        "Battle royale",
+        "Party game"
+      ],
+      "gamePlatform": [
+        "Roblox",
+        "PC",
+        "Mobile",
+        "Console"
+      ],
+      "playMode": "MultiPlayer",
+      "datePublished": "2026-12-13",
+      "author": {
+        "@id": "https://fjforgestudios.vercel.app/#org"
+      },
+      "publisher": {
+        "@id": "https://fjforgestudios.vercel.app/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.roblox.com/es/games/137413547380657/Balloon-Royale"
+      }
+    }
+  ]
+}
   </script>
 </head>
 
@@ -59,8 +126,8 @@
   <header class="site-header" id="site-header">
     <div class="container nav">
       <a class="brand" href="#inicio" aria-label="FJForge Studios, ir al inicio" data-i18n-aria="a11y.logo">
-        <img class="brand__mark" src="assets/img/brand-mark.png" alt="" width="414" height="344">
-        <img class="brand__word" src="assets/img/brand-wordmark.png" alt="FJForge Studios" width="500" height="154">
+        <img class="brand__mark" src="assets/img/brand-mark.webp" alt="" width="414" height="344">
+        <img class="brand__word" src="assets/img/brand-wordmark.webp" alt="FJForge Studios" width="500" height="154">
       </a>
 
       <nav class="nav__links" aria-label="Navegación principal" data-i18n-aria="a11y.mainNav">
@@ -68,7 +135,6 @@
         <a class="nav__link" href="#juegos" data-nav="juegos" data-i18n="nav.games">Juegos</a>
         <a class="nav__link" href="#estudio" data-nav="estudio" data-i18n="nav.studio">La Forja</a>
         <a class="nav__link" href="#devlogs" data-nav="devlogs" data-i18n="nav.devlogs">Devlogs</a>
-        <a class="nav__link" href="#comunidad" data-nav="comunidad" data-i18n="nav.community">Comunidad</a>
       </nav>
 
       <div class="nav__actions">
@@ -100,7 +166,6 @@
       <a class="mobile-nav__link" href="#juegos" data-nav-mobile><span>02</span><span data-i18n="nav.games">Juegos</span></a>
       <a class="mobile-nav__link" href="#estudio" data-nav-mobile><span>03</span><span data-i18n="nav.studio">La Forja</span></a>
       <a class="mobile-nav__link" href="#devlogs" data-nav-mobile><span>04</span><span data-i18n="nav.devlogs">Devlogs</span></a>
-      <a class="mobile-nav__link" href="#comunidad" data-nav-mobile><span>05</span><span data-i18n="nav.community">Comunidad</span></a>
     </nav>
     <div class="mobile-nav__footer">
       <a class="btn btn--primary btn--block" href="https://www.roblox.com/es/games/137413547380657/Balloon-Royale"
@@ -162,7 +227,7 @@
         <div class="hero__visual" data-reveal data-reveal-delay="180">
           <div class="hero-stage" id="hero-stage">
             <div class="hero-stage__halo" aria-hidden="true"></div>
-            <img class="hero-stage__watermark" src="assets/img/brand-mark.png" alt="" aria-hidden="true" loading="lazy">
+            <img class="hero-stage__watermark" src="assets/img/brand-mark.webp" alt="" aria-hidden="true" loading="lazy">
 
             <div class="floating-chip floating-chip--live">
               <span class="floating-chip__icon" aria-hidden="true"><span class="icon" data-icon="play"></span></span>
@@ -180,10 +245,10 @@
                 <span class="play-card__live" data-i18n="hero.cardLive">EN VIVO</span>
               </span>
               <span class="play-card__media">
-                <img src="assets/img/br-cover-640.jpg"
-                     srcset="assets/img/br-cover-640.jpg 640w, assets/img/br-cover-1280.jpg 1280w"
+                <img src="assets/img/br-cover-640.webp"
+                     srcset="assets/img/br-cover-640.webp 640w, assets/img/br-cover-1280.webp 1280w"
                      sizes="(min-width: 1000px) 480px, (min-width: 640px) 60vw, 90vw"
-                     alt="Balloon Royale — FJForge Studios" width="1280" height="720" fetchpriority="high">
+                     alt="Balloon Royale — FJForge Studios" width="1280" height="720" fetchpriority="high" decoding="async">
                 <span class="play-card__shine" aria-hidden="true"></span>
                 <span class="play-card__play" aria-hidden="true"><span class="icon" data-icon="play"></span></span>
                 <span class="play-card__cta">
@@ -306,89 +371,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ====================================================================
-         COMUNIDAD + RECLUTAMIENTO
-         ==================================================================== -->
-    <section class="section community" id="comunidad" aria-labelledby="community-title">
-      <div class="container">
-        <div class="community-panel">
-          <div class="community__intro">
-            <p class="eyebrow" data-reveal>
-              <span class="section-index" aria-hidden="true">04</span>
-              <span data-i18n="community.eyebrow">Comunidad</span>
-            </p>
-            <h2 class="section-title" id="community-title" data-reveal data-i18n="community.title">LA FORJA SE ENCIENDE EN EQUIPO.</h2>
-            <p class="community__text" data-reveal data-reveal-delay="70" data-i18n="community.description">Entra al grupo, pasa por Discord y entérate antes que nadie de pruebas cerradas, eventos y nuevas mecánicas. También publicamos avances y encuestas de diseño.</p>
-
-            <div class="community__counts" data-reveal data-reveal-delay="110">
-              <span class="count-chip">
-                <span class="icon" data-icon="users" aria-hidden="true"></span>
-                <strong data-i18n="community.chipGroup">Comunidad</strong>
-                <span data-i18n="community.chipGroupLabel">grupo y Discord</span>
-              </span>
-              <span class="count-chip">
-                <span class="live-dot" aria-hidden="true"></span>
-                <strong data-i18n="community.chipTests">Playtests</strong>
-                <span data-i18n="community.chipTestsLabel">antes del lanzamiento</span>
-              </span>
-            </div>
-
-            <div class="social-list" id="social-list" data-reveal data-reveal-delay="150"></div>
-          </div>
-
-          <div class="join-card" id="join-card" data-reveal data-reveal-delay="120">
-            <p class="eyebrow eyebrow--small" data-i18n="community.recruitEyebrow">Reclutamiento abierto</p>
-            <h3 class="join-card__title" data-i18n="community.recruitTitle">¿QUIERES FORJAR CON NOSOTROS?</h3>
-            <p class="join-card__text" data-i18n="community.recruitText">Buscamos builders, scripters, artistas 3D, animadores, diseñadores UI y creadores de contenido. Si te importa el detalle, queremos conocerte.</p>
-
-            <form class="join-form" id="join-form" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="field-name" data-i18n="community.formName">Nombre o alias</label>
-                  <input id="field-name" name="name" type="text" autocomplete="name"
-                         placeholder="Tu nombre en Roblox" data-i18n-placeholder="community.formNamePlaceholder">
-                  <span class="field__error" data-error-for="name"></span>
-                </div>
-                <div class="field">
-                  <label for="field-contact" data-i18n="community.formContact">Email o Discord</label>
-                  <input id="field-contact" name="contact" type="text" autocomplete="email"
-                         placeholder="tu@email.com o usuario#0000" data-i18n-placeholder="community.formContactPlaceholder">
-                  <span class="field__error" data-error-for="contact"></span>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="field-role" data-i18n="community.formRole">¿Qué rol te interesa?</label>
-                <div class="role-chips" id="role-chips" aria-label="¿Qué rol te interesa?" data-i18n-aria="community.formRole"></div>
-                <select id="field-role" name="role">
-                  <option value="">Selecciona un rol</option>
-                </select>
-                <span class="field__error" data-error-for="role"></span>
-              </div>
-
-              <div class="field">
-                <label for="field-message" data-i18n="community.formMessage">Cuéntanos qué has hecho</label>
-                <textarea id="field-message" name="message" rows="4"
-                          placeholder="Portfolio, experiencia, un proyecto que te enorgullezca…" data-i18n-placeholder="community.formMessagePlaceholder"></textarea>
-                <span class="field__error" data-error-for="message"></span>
-              </div>
-
-              <button class="btn btn--primary btn--block" type="submit" id="join-submit">
-                <span data-i18n="community.formSubmit">Enviar candidatura</span>
-                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
-              </button>
-
-              <p class="form-privacy">
-                <span class="icon" data-icon="shield" aria-hidden="true"></span>
-                <span data-i18n="community.formPrivacy">Solo usamos tus datos para responder a tu candidatura. Nada de spam.</span>
-              </p>
-              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ======================================================================
@@ -400,8 +382,8 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand brand--footer" href="#inicio" aria-label="FJForge Studios, ir al inicio" data-i18n-aria="a11y.logo">
-            <img class="brand__mark" src="assets/img/brand-mark.png" alt="" width="414" height="344" loading="lazy">
-            <img class="brand__word" src="assets/img/brand-wordmark.png" alt="FJForge Studios" width="500" height="154" loading="lazy">
+            <img class="brand__mark" src="assets/img/brand-mark.webp" alt="" width="414" height="344" loading="lazy">
+            <img class="brand__word" src="assets/img/brand-wordmark.webp" alt="FJForge Studios" width="500" height="154" loading="lazy">
           </a>
           <p class="footer__tagline" data-i18n="footer.tagline">Estudio independiente de juegos de Roblox. Forjamos experiencias que se juegan una ronda más.</p>
           <div class="footer__socials" id="footer-socials"></div>
@@ -415,8 +397,8 @@
           <a href="#devlogs" data-i18n="nav.devlogs">Devlogs</a>
         </nav>
 
-        <nav class="footer__col" aria-label="Comunidad" data-i18n-aria="footer.communityTitle">
-          <h4 data-i18n="footer.communityTitle">Comunidad</h4>
+        <nav class="footer__col" aria-label="Síguenos" data-i18n-aria="footer.followTitle">
+          <h4 data-i18n="footer.followTitle">Síguenos</h4>
           <a href="https://www.roblox.com/groups/00000000/FJForge-Studios" data-link="group" target="_blank" rel="noopener noreferrer">Roblox Group</a>
           <a href="https://discord.gg/XXXXXXXX" data-link="discord" target="_blank" rel="noopener noreferrer">Discord</a>
           <a href="https://www.youtube.com/@FJForgeStudios" data-link="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>

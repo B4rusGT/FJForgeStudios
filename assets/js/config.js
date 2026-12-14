@@ -37,9 +37,6 @@ const CONFIG = {
     x: "https://x.com/XXXXXXXX", // REEMPLAZAR
     tiktok: "https://www.tiktok.com/@XXXXXXXX", // REEMPLAZAR
 
-    // Si usas Formspree, Getform, Basin… pega aquí el endpoint del formulario.
-    // Déjalo vacío para enviar la candidatura por correo (mailto).
-    formEndpoint: "", // REEMPLAZAR (opcional)
   },
 
   /* ------------------------------------------------------------------------
@@ -72,8 +69,8 @@ const CONFIG = {
       featured: true,
       order: 1,
       accent: "#FF2D95",
-      cover: "assets/img/br-cover-1280.jpg",
-      coverSmall: "assets/img/br-cover-640.jpg",
+      cover: "assets/img/br-cover-1280.webp",
+      coverSmall: "assets/img/br-cover-640.webp",
       coverAlt: {
         es: "Portada de Balloon Royale: personajes empujándose con globos sobre una plataforma flotante",
         en: "Balloon Royale key art: characters pushing each other with balloons on a floating arena",
@@ -113,10 +110,10 @@ const CONFIG = {
         ],
       },
       gallery: [
-        { src: "assets/img/br-cover-1280.jpg", alt: { es: "Portada oficial de Balloon Royale", en: "Official Balloon Royale cover" } },
-        { src: "assets/img/br-gallery-1-1280.jpg", alt: { es: "Personajes luchando con globos de colores", en: "Characters fighting with colorful balloons" } },
-        { src: "assets/img/br-gallery-2-1280.jpg", alt: { es: "Arena flotante con globos de agua", en: "Floating arena with water balloons" } },
-        { src: "assets/img/br-gallery-3-1280.jpg", alt: { es: "Balloon Royale: Last Balloon Standing", en: "Balloon Royale: Last Balloon Standing" } },
+        { src: "assets/img/br-cover-1280.webp", alt: { es: "Portada oficial de Balloon Royale", en: "Official Balloon Royale cover" } },
+        { src: "assets/img/br-gallery-1-1280.webp", alt: { es: "Personajes luchando con globos de colores", en: "Characters fighting with colorful balloons" } },
+        { src: "assets/img/br-gallery-2-1280.webp", alt: { es: "Arena flotante con globos de agua", en: "Floating arena with water balloons" } },
+        { src: "assets/img/br-gallery-3-1280.webp", alt: { es: "Balloon Royale: Last Balloon Standing", en: "Balloon Royale: Last Balloon Standing" } },
       ],
       release: { es: "Disponible ahora", en: "Out now" },
       primaryCta: { es: "Jugar en Roblox", en: "Play on Roblox" },
@@ -212,8 +209,8 @@ const CONFIG = {
       gallery: [],
       release: { es: "En concepto", en: "In concept" },
       primaryCta: { es: "Proponer una idea", en: "Suggest an idea" },
-      primaryHref: "#comunidad",
-      secondaryHref: "#comunidad",
+      primaryHref: "https://www.instagram.com/fjforge_studios/",
+      secondaryHref: "https://www.youtube.com/@FJForgeStudios",
     },
   ],
 
@@ -258,7 +255,7 @@ const CONFIG = {
   /* ------------------------------------------------------------------------
      6. DEVLOGS / NOVEDADES
      ------------------------------------------------------------------------
-     cover: "roll" | "art" | "community" | ruta de imagen.
+     cover: "roll" | "art" | ruta de imagen.
      body: array de párrafos (ES/EN).
      ------------------------------------------------------------------------ */
   devlogs: [
@@ -275,7 +272,7 @@ const CONFIG = {
         es: "Tres arenas, quince habilidades y un solo globo en pie. Nuestro primer juego ya se puede jugar gratis en Roblox.",
         en: "Three arenas, fifteen abilities, and only one balloon left standing. Our first game is now free to play on Roblox.",
       },
-      cover: "assets/img/br-gallery-4-1280.jpg",
+      cover: "assets/img/br-gallery-4-1280.webp",
       featured: true,
       highlights: {
         es: [
@@ -355,7 +352,7 @@ const CONFIG = {
         es: "Isla clásica, archipiélago de caramelo y templo en ruinas. Las tres rotan en cada ronda y ya se pueden jugar de principio a fin.",
         en: "Classic island, candy archipelago, and ruined temple. All three rotate every round and can now be played end to end.",
       },
-      cover: "assets/img/br-gallery-1-1280.jpg",
+      cover: "assets/img/br-gallery-1-1280.webp",
       featured: false,
       body: {
         es: [
@@ -410,17 +407,6 @@ const CONFIG = {
     { id: "instagram", icon: "instagram", label: "Instagram", handle: "@fjforge_studios", href: "https://www.instagram.com/fjforge_studios/" },
   ],
 
-  roles: [
-    { es: "Builder", en: "Builder" },
-    { es: "Scripter (Luau)", en: "Scripter (Luau)" },
-    { es: "Artista 3D (Blender)", en: "3D Artist (Blender)" },
-    { es: "Animador", en: "Animator" },
-    { es: "Diseño UI/UX", en: "UI/UX Design" },
-    { es: "Creador de contenido", en: "Content creator" },
-    { es: "Tester / QA", en: "Tester / QA" },
-    { es: "Otro", en: "Other" },
-  ],
-
   /* ------------------------------------------------------------------------
      8. TEXTOS DE INTERFAZ (ES / EN)
      ------------------------------------------------------------------------
@@ -452,7 +438,6 @@ const CONFIG = {
         games: "Juegos",
         studio: "La Forja",
         devlogs: "Devlogs",
-        community: "Comunidad",
         cta: "Jugar ahora",
       },
       hero: {
@@ -494,7 +479,6 @@ const CONFIG = {
         suggest: "Proponer una idea",
         openTitle: "NUEVO JUEGO EN LA FORJA",
         openText: "Tenemos espacio para el siguiente mundo. Estamos escuchando conceptos, colaboraciones y talento nuevo.",
-        openCta: "Entrar a la comunidad",
         empty: "No hay juegos con este filtro todavía.",
       },
       about: {
@@ -520,42 +504,10 @@ const CONFIG = {
         viewAll: "Ver todo en Discord",
         latest: "Último devlog",
       },
-      community: {
-        eyebrow: "Comunidad",
-        title: "LA FORJA SE ENCIENDE EN EQUIPO.",
-        description: "Entra al grupo, pasa por Discord y entérate antes que nadie de pruebas cerradas, eventos y nuevas mecánicas. También publicamos avances y encuestas de diseño.",
-        joinGroup: "Unirse al grupo de Roblox",
-        joinDiscord: "Entrar a Discord",
-        chipGroup: "Comunidad",
-        chipGroupLabel: "grupo y Discord",
-        chipTests: "Playtests",
-        chipTestsLabel: "antes del lanzamiento",
-        recruitEyebrow: "Reclutamiento abierto",
-        recruitTitle: "¿QUIERES FORJAR CON NOSOTROS?",
-        recruitText: "Buscamos builders, scripters, artistas 3D, animadores, diseñadores UI y creadores de contenido. Si te importa el detalle, queremos conocerte.",
-        formName: "Nombre o alias",
-        formNamePlaceholder: "Tu nombre en Roblox",
-        formContact: "Email o Discord",
-        formContactPlaceholder: "tu@email.com o usuario#0000",
-        formRole: "¿Qué rol te interesa?",
-        formRolePlaceholder: "Selecciona un rol",
-        formMessage: "Cuéntanos qué has hecho",
-        formMessagePlaceholder: "Portfolio, experiencia, un proyecto que te enorgullezca…",
-        formSubmit: "Enviar candidatura",
-        formSending: "Enviando…",
-        formSuccess: "¡Mensaje preparado! Si no se abrió tu correo, escríbenos a {email}.",
-        formError: "No se pudo enviar. Escríbenos directamente a {email}.",
-        formPrivacy: "Solo usamos tus datos para responder a tu candidatura. Nada de spam.",
-        roleHint: "Toca un rol para seleccionarlo",
-        errorName: "Escribe tu nombre o alias.",
-        errorContact: "Escribe un email o Discord válido.",
-        errorRole: "Selecciona un rol.",
-        errorMessage: "Cuéntanos un poco más (mínimo 10 caracteres).",
-      },
       footer: {
         tagline: "Estudio independiente de juegos de Roblox. Forjamos experiencias que se juegan una ronda más.",
         navTitle: "Estudio",
-        communityTitle: "Comunidad",
+        followTitle: "Síguenos",
         legalTitle: "Legal",
         legalNotice: "Aviso legal",
         privacy: "Privacidad",
@@ -571,7 +523,6 @@ const CONFIG = {
         release: "Estado",
         close: "Cerrar",
         watch: "Ver en Roblox",
-        join: "Ir a la comunidad",
         placeholder: "Este enlace es un placeholder de ejemplo. Edítalo en assets/js/config.js.",
       },
       legal: {
@@ -586,7 +537,7 @@ const CONFIG = {
       privacy: {
         title: "Privacidad",
         paragraphs: [
-          "Solo recopilamos los datos que envías voluntariamente en el formulario de contacto: nombre, email/Discord, rol de interés y mensaje. Los usamos exclusivamente para responder a tu candidatura o colaboración.",
+          "Este sitio no tiene formularios ni cuentas de usuario: no recopilamos datos personales. Si nos escribes por correo, usaremos tu dirección solo para responderte.",
           "No vendemos ni compartimos tus datos con terceros. Puedes solicitar su eliminación escribiendo a {email}.",
           "Este sitio no usa cookies de seguimiento ni analítica de terceros por defecto. Si en el futuro añadimos analítica, actualizaremos esta página.",
         ],
@@ -594,7 +545,6 @@ const CONFIG = {
       toast: {
         placeholder: "Enlace de ejemplo: edítalo en assets/js/config.js",
         copied: "Copiado al portapapeles",
-        sent: "¡Candidatura preparada!",
       },
       misc: {
         scroll: "Desliza para explorar",
@@ -627,7 +577,6 @@ const CONFIG = {
         games: "Games",
         studio: "The Forge",
         devlogs: "Devlogs",
-        community: "Community",
         cta: "Play now",
       },
       hero: {
@@ -669,7 +618,6 @@ const CONFIG = {
         suggest: "Suggest an idea",
         openTitle: "NEW GAME IN THE FORGE",
         openText: "We have room for the next world. We're listening to concepts, collaborations, and new talent.",
-        openCta: "Join the community",
         empty: "No games match this filter yet.",
       },
       about: {
@@ -695,42 +643,10 @@ const CONFIG = {
         viewAll: "See everything on Discord",
         latest: "Latest devlog",
       },
-      community: {
-        eyebrow: "Community",
-        title: "THE FORGE BURNS BRIGHTER TOGETHER.",
-        description: "Join the group, drop by Discord, and hear about closed tests, events, and new mechanics before anyone else. We also share progress and design polls.",
-        joinGroup: "Join the Roblox group",
-        joinDiscord: "Join Discord",
-        chipGroup: "Community",
-        chipGroupLabel: "group and Discord",
-        chipTests: "Playtests",
-        chipTestsLabel: "before launch",
-        recruitEyebrow: "Open recruitment",
-        recruitTitle: "WANT TO FORGE WITH US?",
-        recruitText: "We're looking for builders, scripters, 3D artists, animators, UI designers, and content creators. If you care about the details, we want to meet you.",
-        formName: "Name or alias",
-        formNamePlaceholder: "Your Roblox name",
-        formContact: "Email or Discord",
-        formContactPlaceholder: "you@email.com or user#0000",
-        formRole: "Which role interests you?",
-        formRolePlaceholder: "Select a role",
-        formMessage: "Tell us what you've built",
-        formMessagePlaceholder: "Portfolio, experience, a project you're proud of…",
-        formSubmit: "Send application",
-        formSending: "Sending…",
-        formSuccess: "Message ready! If your mail app didn't open, write to {email}.",
-        formError: "Couldn't send. Email us directly at {email}.",
-        formPrivacy: "We only use your data to reply to your application. No spam.",
-        roleHint: "Tap a role to select it",
-        errorName: "Enter your name or alias.",
-        errorContact: "Enter a valid email or Discord.",
-        errorRole: "Select a role.",
-        errorMessage: "Tell us a bit more (at least 10 characters).",
-      },
       footer: {
         tagline: "Independent Roblox game studio. We forge experiences that deserve one more round.",
         navTitle: "Studio",
-        communityTitle: "Community",
+        followTitle: "Follow us",
         legalTitle: "Legal",
         legalNotice: "Legal notice",
         privacy: "Privacy",
@@ -746,7 +662,6 @@ const CONFIG = {
         release: "Status",
         close: "Close",
         watch: "View on Roblox",
-        join: "Go to the community",
         placeholder: "This link is an example placeholder. Edit it in assets/js/config.js.",
       },
       legal: {
@@ -761,7 +676,7 @@ const CONFIG = {
       privacy: {
         title: "Privacy",
         paragraphs: [
-          "We only collect the data you voluntarily submit in the contact form: name, email/Discord, role of interest, and message. We use it exclusively to reply to your application or collaboration.",
+          "This site has no forms or user accounts: we don't collect personal data. If you email us, we'll use your address only to reply.",
           "We don't sell or share your data with third parties. You can request deletion by writing to {email}.",
           "This site does not use tracking cookies or third-party analytics by default. If we add analytics in the future, we'll update this page.",
         ],
@@ -769,7 +684,6 @@ const CONFIG = {
       toast: {
         placeholder: "Example link: edit it in assets/js/config.js",
         copied: "Copied to clipboard",
-        sent: "Application ready!",
       },
       misc: {
         scroll: "Scroll to explore",

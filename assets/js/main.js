@@ -89,7 +89,6 @@ const ICONS = {
 const state = {
   lang: "es",
   filter: "all",
-  selectedRole: "",
 };
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -270,7 +269,6 @@ function renderAll() {
   renderPillars();
   renderPipeline();
   renderDevlogs();
-  renderRoles();
   renderSocials();
   updateFilterCounts();
   observeReveals();
@@ -537,7 +535,7 @@ function renderDevlogs() {
     .map((devlog, index) => {
       const hasImage = devlog.cover.includes("/");
       const variant = hasImage ? "" : `cover--${devlog.cover}`;
-      const iconName = devlog.cover === "art" ? "palette" : devlog.cover === "community" ? "users" : "spark";
+      const iconName = devlog.cover === "art" ? "palette" : "spark";
       const cover = hasImage
         ? `<img src="${devlog.cover}" alt="" width="1280" height="720" loading="lazy">`
         : `<span class="cover__icon">${ICONS[iconName]}</span><span class="cover__number">0${index + 1}</span>`;
@@ -574,51 +572,9 @@ function renderDevlogs() {
 }
 
 /* ---- Roles, redes y footer ---- */
-function renderRoles() {
-  const chips = $("#role-chips");
-  const select = $("#field-role");
-  if (!chips || !select) return;
-
-  const selected = state.selectedRole;
-
-  chips.innerHTML = CONFIG.roles
-    .map(
-      (role, index) => `
-      <button class="role-chip ${String(index) === selected ? "is-active" : ""}" type="button"
-              data-role="${index}" aria-pressed="${String(index) === selected}">
-        ${L(role)}
-      </button>`
-    )
-    .join("");
-
-  select.innerHTML =
-    `<option value="">${t("community.formRolePlaceholder")}</option>` +
-    CONFIG.roles
-      .map((role, index) => `<option value="${index}" ${String(index) === selected ? "selected" : ""}>${L(role)}</option>`)
-      .join("");
-}
-
 function renderSocials() {
-  const list = $("#social-list");
   const footer = $("#footer-socials");
   const mobile = $("#mobile-socials");
-
-  if (list) {
-    list.innerHTML = CONFIG.socials
-      .map(
-        (social) => `
-        <a class="social-btn ${social.primary ? "social-btn--primary" : ""}" href="${social.href}"
-           target="_blank" rel="noopener noreferrer" aria-label="${social.label}">
-          <span class="social-btn__icon"><span class="icon">${ICONS[social.icon] || ICONS.globe}</span></span>
-          <span class="social-btn__text">
-            <strong>${social.label}</strong>
-            <small>${social.handle}</small>
-          </span>
-          <span class="social-btn__arrow"><span class="icon">${ICONS.arrowUpRight}</span></span>
-        </a>`
-      )
-      .join("");
-  }
 
   if (footer) {
     footer.innerHTML = CONFIG.socials
@@ -790,7 +746,7 @@ function openDevlogModal(devlogId) {
   if (!devlog || !dialog || !content) return;
 
   const hasImage = devlog.cover.includes("/");
-  const iconName = devlog.cover === "art" ? "palette" : devlog.cover === "community" ? "users" : "spark";
+  const iconName = devlog.cover === "art" ? "palette" : "spark";
   const cover = hasImage
     ? `<div class="article-cover">
         <img src="${devlog.cover}" alt="" width="1280" height="720">
@@ -948,7 +904,7 @@ function initScrollUI() {
   const header = $("#site-header");
   const bar = $("#scroll-progress-bar");
   const toTop = $("#to-top");
-  const sections = ["inicio", "juegos", "estudio", "devlogs", "comunidad"]
+  const sections = ["inicio", "juegos", "estudio", "devlogs"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = $$(".nav__link");
@@ -1118,147 +1074,7 @@ function initSparks() {
 }
 
 /* ==========================================================================
-   08. FORMULARIO DE CONTACTO
-   ========================================================================== */
-function showFieldError(form, name, message) {
-  const span = form.querySelector(`[data-error-for="${name}"]`);
-  const input = form.elements[name];
-  if (span) span.textContent = message;
-  if (input) input.setAttribute("aria-invalid", "true");
-}
-
-function clearFieldError(form, name) {
-  const span = form.querySelector(`[data-error-for="${name}"]`);
-  const input = form.elements[name];
-  if (span) span.textContent = "";
-  if (input) input.removeAttribute("aria-invalid");
-}
-
-function initForm() {
-  const form = $("#join-form");
-  if (!form) return;
-
-  const status = $("#form-status");
-  const submit = $("#join-submit");
-
-  const setStatus = (type, message) => {
-    if (!status) return;
-    status.hidden = false;
-    status.classList.toggle("is-error", type === "error");
-    status.textContent = message;
-  };
-
-  form.addEventListener("input", (event) => {
-    if (event.target?.name) clearFieldError(form, event.target.name);
-  });
-
-  form.elements.role?.addEventListener("change", () => {
-    clearFieldError(form, "role");
-    state.selectedRole = form.elements.role.value;
-    $$(".role-chip", form).forEach((chip) => {
-      const active = chip.dataset.role === state.selectedRole;
-      chip.classList.toggle("is-active", active);
-      chip.setAttribute("aria-pressed", String(active));
-    });
-  });
-
-  $("#role-chips")?.addEventListener("click", (event) => {
-    const chip = event.target.closest("[data-role]");
-    if (!chip) return;
-    state.selectedRole = chip.dataset.role;
-    form.elements.role.value = state.selectedRole;
-    clearFieldError(form, "role");
-    $$(".role-chip", form).forEach((item) => {
-      const active = item.dataset.role === state.selectedRole;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-  });
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!status || !submit) return;
-
-    const name = form.elements.name.value.trim();
-    const contact = form.elements.contact.value.trim();
-    const roleIndex = form.elements.role.value;
-    const message = form.elements.message.value.trim();
-    const errors = {};
-
-    if (name.length < 2) errors.name = t("community.errorName");
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    const contactIsValid = contact.includes("@") ? emailPattern.test(contact) : contact.length >= 2;
-    if (!contactIsValid) errors.contact = t("community.errorContact");
-    if (roleIndex === "") errors.role = t("community.errorRole");
-    if (message.length < 10) errors.message = t("community.errorMessage");
-
-    ["name", "contact", "role", "message"].forEach((field) => clearFieldError(form, field));
-
-    if (Object.keys(errors).length) {
-      Object.entries(errors).forEach(([field, error]) => showFieldError(form, field, error));
-      const first = Object.keys(errors)[0];
-      form.elements[first]?.focus();
-      status.hidden = true;
-      return;
-    }
-
-    const role = CONFIG.roles[Number(roleIndex)]?.[state.lang] || CONFIG.roles[Number(roleIndex)]?.es || "";
-    const payload = {
-      name,
-      contact,
-      role,
-      message,
-      lang: state.lang,
-      source: "fjforge-studios-web",
-    };
-
-    const label = submit.querySelector("span:not(.icon)");
-    const originalLabel = label ? label.textContent : "";
-
-    submit.disabled = true;
-    if (label) label.textContent = t("community.formSending");
-    status.hidden = true;
-
-    try {
-      const endpoint = (CONFIG.links.formEndpoint || "").trim();
-      const hasEndpoint = endpoint && !isPlaceholderHref(endpoint);
-
-      if (hasEndpoint) {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new Error("Form endpoint error");
-      } else {
-        const subject = encodeURIComponent(`[Colaboración] ${name} — ${role}`);
-        const body = encodeURIComponent(
-          `Nombre: ${name}\nContacto: ${contact}\nRol: ${role}\nIdioma: ${state.lang}\n\n${message}`
-        );
-        window.location.href = `mailto:${CONFIG.brand.email}?subject=${subject}&body=${body}`;
-      }
-
-      setStatus("success", t("community.formSuccess").replace("{email}", CONFIG.brand.email));
-      showToast(t("toast.sent"));
-      if (label) label.textContent = originalLabel;
-
-      if (hasEndpoint) {
-        form.reset();
-        state.selectedRole = "";
-        renderRoles();
-      }
-    } catch {
-      setStatus("error", t("community.formError").replace("{email}", CONFIG.brand.email));
-    } finally {
-      submit.disabled = false;
-      if (label) label.textContent = t("community.formSubmit");
-    }
-  });
-}
-
-/* ==========================================================================
-   09. ARRANQUE
+   08. ARRANQUE
    ========================================================================== */
 function initClickDelegation() {
   document.addEventListener("click", (event) => {
@@ -1316,7 +1132,6 @@ function init() {
   initClickDelegation();
   initDialogs();
   initNav();
-  initForm();
 
   let initialLang = "es";
   try {
