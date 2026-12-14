@@ -32,7 +32,8 @@ const CONFIG = {
     robloxGroup: "https://www.roblox.com/groups/00000000/FJForge-Studios", // REEMPLAZAR
     robloxProfile: "https://www.roblox.com/users/000000000/profile", // REEMPLAZAR
     discord: "https://discord.gg/XXXXXXXX", // REEMPLAZAR
-    youtube: "https://www.youtube.com/@XXXXXXXX", // REEMPLAZAR
+    youtube: "https://www.youtube.com/@FJForgeStudios",
+    instagram: "https://www.instagram.com/fjforge_studios/",
     x: "https://x.com/XXXXXXXX", // REEMPLAZAR
     tiktok: "https://www.tiktok.com/@XXXXXXXX", // REEMPLAZAR
 
@@ -119,7 +120,7 @@ const CONFIG = {
       ],
       release: { es: "Disponible ahora", en: "Out now" },
       primaryCta: { es: "Jugar en Roblox", en: "Play on Roblox" },
-      primaryHref: "https://www.roblox.com/games/0000000000/Balloon-Royale", // REEMPLAZAR por la URL real del juego
+      primaryHref: "https://www.roblox.com/es/games/137413547380657/Balloon-Royale",
       secondaryHref: "https://www.roblox.com/groups/00000000/FJForge-Studios", // REEMPLAZAR
     },
     {
@@ -405,9 +406,8 @@ const CONFIG = {
   socials: [
     { id: "roblox", icon: "roblox", label: "Roblox Group", handle: "FJForge Studios", href: "https://www.roblox.com/groups/00000000/FJForge-Studios", primary: true }, // REEMPLAZAR
     { id: "discord", icon: "discord", label: "Discord", handle: "Comunidad FJForge", href: "https://discord.gg/XXXXXXXX" }, // REEMPLAZAR
-    { id: "youtube", icon: "youtube", label: "YouTube", handle: "@fjforge", href: "https://www.youtube.com/@XXXXXXXX" }, // REEMPLAZAR
-    { id: "x", icon: "x", label: "X / Twitter", handle: "@fjforge", href: "https://x.com/XXXXXXXX" }, // REEMPLAZAR
-    { id: "tiktok", icon: "tiktok", label: "TikTok", handle: "@fjforge", href: "https://www.tiktok.com/@XXXXXXXX" }, // REEMPLAZAR
+    { id: "youtube", icon: "youtube", label: "YouTube", handle: "@FJForgeStudios", href: "https://www.youtube.com/@FJForgeStudios" },
+    { id: "instagram", icon: "instagram", label: "Instagram", handle: "@fjforge_studios", href: "https://www.instagram.com/fjforge_studios/" },
   ],
 
   roles: [
@@ -453,14 +453,14 @@ const CONFIG = {
         studio: "La Forja",
         devlogs: "Devlogs",
         community: "Comunidad",
-        cta: "Unirse al grupo",
+        cta: "Jugar ahora",
       },
       hero: {
         eyebrow: "Estudio independiente de juegos de Roblox",
         title: 'FORJAMOS <br><span class="text-gradient">MUNDOS</span> QUE <br>ENGANCHAN.',
         description: "Somos FJForge Studios. Diseñamos experiencias originales en Roblox donde cada partida se siente distinta: mecánicas simples, arte cuidado y actualizaciones que no paran.",
         primary: "Ver nuestros juegos",
-        secondary: "Unirse al grupo de Roblox",
+        secondary: "Jugar Balloon Royale",
         trust1: "Arte 3D propio en Blender",
         trust2: "Actualizaciones cada temporada",
         trust3: "Comunidad en el centro",
@@ -628,14 +628,14 @@ const CONFIG = {
         studio: "The Forge",
         devlogs: "Devlogs",
         community: "Community",
-        cta: "Join the group",
+        cta: "Play now",
       },
       hero: {
         eyebrow: "Independent Roblox game studio",
         title: 'WE FORGE <br><span class="text-gradient">WORLDS</span> THAT <br>HOOK YOU.',
         description: "We are FJForge Studios. We design original Roblox experiences where every round feels different: simple mechanics, handcrafted art, and updates that never stop.",
         primary: "See our games",
-        secondary: "Join the Roblox group",
+        secondary: "Play Balloon Royale",
         trust1: "In-house 3D art in Blender",
         trust2: "Seasonal updates",
         trust3: "Community at the core",
