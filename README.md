@@ -195,6 +195,9 @@ Está desplegado en **Vercel** desde la rama `main` de GitHub: cada push publica
 automáticamente. `vercel.json` declara el proyecto como sitio estático
 (`framework: null`, sin build), así que no necesita `package.json`.
 
+> 🔁 Si cambias CSS o JS, sube el número `?v=` de `styles.css`, `config.js` y
+> `main.js` en `index.html` para que nadie vea una versión mezclada.
+
 > ⚠️ No añadas un `main.js`, `index.js` o `server.js` en la raíz: Vercel podría
 > volver a tratar el proyecto como servidor de Node.
 
