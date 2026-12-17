@@ -23,7 +23,6 @@ function applyTexts() {
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n).replace("{year}", new Date().getFullYear())));
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
   $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-  $$("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
   $$("[data-lang]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.lang === state.lang)));
   $("#hero-status").textContent = t(CONFIG.links.play ? "hero.live" : "hero.soon");
   syncMenuLabel();
@@ -54,9 +53,6 @@ function initLinks() {
   const links = SOCIALS.filter(([id]) => CONFIG.links[id])
     .map(([id, name]) => `<a href="${esc(CONFIG.links[id])}" target="_blank" rel="noopener">${name}</a>`).join("");
   $$("[data-socials]").forEach((el) => { el.innerHTML = links; el.hidden = !links; });
-  const hasForm = Boolean(CONFIG.links.formEndpoint);
-  $("#join-form").hidden = !hasForm;
-  $("#comunidad").classList.toggle("community--links", !hasForm);
 }
 
 /* ---- Arenas ---- */
@@ -290,67 +286,6 @@ function initMenu() {
   $$("main > section").forEach((s) => observer.observe(s));
 }
 
-/* ---- Formulario ---- */
-function renderRoles() {
-  const select = $("#f-role");
-  const current = select.value;
-  select.innerHTML = `<option value="">${esc(t("community.formRolePlaceholder"))}</option>`
-    + CONFIG.roles.map((r, i) => `<option value="${i}">${esc(L(r))}</option>`).join("");
-  select.value = current;
-}
-
-function initForm() {
-  const form = $("#join-form");
-  const status = $("#form-status");
-  const submit = $("#join-submit");
-  const setError = (name, message = "") => {
-    $(`#e-${name}`).textContent = message;
-    if (message) form.elements[name].setAttribute("aria-invalid", "true");
-    else form.elements[name].removeAttribute("aria-invalid");
-  };
-
-  form.addEventListener("input", (e) => { if (e.target.name) setError(e.target.name); });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-    const contactOk = data.contact.includes("@") ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.contact) : data.contact.length >= 2;
-    const errors = {
-      name: data.name.length < 2 ? t("community.errorName") : "",
-      contact: contactOk ? "" : t("community.errorContact"),
-      role: data.role === "" ? t("community.errorRole") : "",
-      message: data.message.length < 10 ? t("community.errorMessage") : "",
-    };
-    Object.entries(errors).forEach(([name, message]) => setError(name, message));
-    status.textContent = "";
-    const first = Object.keys(errors).find((name) => errors[name]);
-    if (first) {
-      form.elements[first].focus();
-      return;
-    }
-
-    const role = L(CONFIG.roles[Number(data.role)]);
-
-    submit.disabled = true;
-    submit.textContent = t("community.formSending");
-    try {
-      const response = await fetch(CONFIG.links.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, role, lang: state.lang, source: "fjforge-studios-web" }),
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      form.reset();
-      status.textContent = t("community.formSent");
-    } catch {
-      status.textContent = t("community.formError");
-    } finally {
-      submit.disabled = false;
-      submit.textContent = t("community.formSubmit");
-    }
-  });
-}
-
 /* ---- Arranque ---- */
 function renderAll() {
   renderArenas();
@@ -358,7 +293,6 @@ function renderAll() {
   renderVideos();
   renderStudio();
   renderNews();
-  renderRoles();
 }
 
 function savedLanguage() {
@@ -378,4 +312,3 @@ initSkins();
 initDialogs();
 initAmbient();
 initMenu();
-initForm();

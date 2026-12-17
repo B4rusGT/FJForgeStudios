@@ -35,7 +35,6 @@ Busca `REEMPLAZAR` en `assets/js/config.js`:
 | --- | --- |
 | `links.group` | Grupo de Roblox. |
 | `links.discord`, `tiktok`, `x` | Redes que faltan. YouTube e Instagram ya están puestos. |
-| `links.formEndpoint` | Opcional: Formspree, Getform o similar. Vacío, el formulario de candidaturas no se muestra. Si lo activas, actualiza el texto de `privacy`: ahora dice que no hay formularios. |
 
 **Un enlace vacío no se muestra.** El del juego está en `links.play`.
 
@@ -52,7 +51,7 @@ Todo está en `config.js`, en español (`es`) e inglés (`en`):
   `img/skins/<id>.jpg` (752×920) y `<id>-mini.jpg` (200×200).
 - `videos`: tráiler y Shorts. `vertical: true` para los de 9:16.
 - `devlogs`: novedades, en el orden en que salen.
-- `projects`, `roles` y `strings`: otros proyectos, formulario y textos.
+- `projects` y `strings`: otros proyectos y textos.
 
 ## De dónde sale el material
 

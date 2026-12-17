@@ -25,9 +25,6 @@ const CONFIG = {
     youtube: "https://www.youtube.com/@FJForgeStudios",
     tiktok: "",  // REEMPLAZAR
     x: "",       // REEMPLAZAR
-
-    // Formspree, Getform, Basin… Vacío = el formulario de candidaturas no se muestra.
-    formEndpoint: "",
   },
 
   /* 3. ARENAS --------------------------------------------------------------- */
@@ -246,19 +243,7 @@ const CONFIG = {
     },
   ],
 
-  /* 8. ROLES DEL FORMULARIO -------------------------------------------------- */
-  roles: [
-    { es: "Builder", en: "Builder" },
-    { es: "Scripter (Luau)", en: "Scripter (Luau)" },
-    { es: "Artista 3D (Blender)", en: "3D Artist (Blender)" },
-    { es: "Animador", en: "Animator" },
-    { es: "Diseño UI/UX", en: "UI/UX Design" },
-    { es: "Creador de contenido", en: "Content creator" },
-    { es: "Tester / QA", en: "Tester / QA" },
-    { es: "Otro", en: "Other" },
-  ],
-
-  /* 9. TEXTOS ----------------------------------------------------------------
+  /* 8. TEXTOS ----------------------------------------------------------------
      Los dos idiomas deben tener las mismas claves.                           */
   strings: {
     es: {
@@ -280,7 +265,7 @@ const CONFIG = {
         skins: "Elegir globo",
         play: "Reproducir",
       },
-      nav: { arenas: "Arenas", skins: "Globos", videos: "Vídeos", studio: "Estudio", news: "Novedades", community: "Comunidad", play: "Jugar" },
+      nav: { arenas: "Arenas", skins: "Globos", videos: "Vídeos", studio: "Estudio", news: "Novedades", play: "Jugar" },
       hero: {
         title: "El suelo se cae.<br>Tú no.",
         text: "Lleva un globo, empuja a los demás al vacío y aguanta mientras la isla se rompe bajo tus pies. Solo queda uno.",
@@ -322,28 +307,6 @@ const CONFIG = {
         projectsTitle: "También en el yunque",
       },
       news: { title: "Novedades", read: "Leer" },
-      community: {
-        title: "Forja con nosotros",
-        text: "Buscamos builders, scripters, artistas 3D, animadores, diseñadores de interfaz, creadores de contenido y testers. Si te importa el detalle, queremos conocerte.",
-        contact: "Escríbenos por nuestras redes y cuéntanos qué has hecho.",
-        formName: "Nombre o alias",
-        formNamePlaceholder: "Tu nombre en Roblox",
-        formContact: "Email o Discord",
-        formContactPlaceholder: "tu@email.com o tu usuario",
-        formRole: "¿Qué rol te interesa?",
-        formRolePlaceholder: "Selecciona un rol",
-        formMessage: "Cuéntanos qué has hecho",
-        formMessagePlaceholder: "Portfolio, experiencia, un proyecto que te enorgullezca…",
-        formSubmit: "Enviar candidatura",
-        formSending: "Enviando…",
-        formSent: "Candidatura enviada. Te responderemos al contacto que nos has dejado.",
-        formError: "No se pudo enviar. Inténtalo de nuevo o escríbenos por nuestras redes.",
-        formPrivacy: "Solo usamos tus datos para responder a tu candidatura. Nada de spam.",
-        errorName: "Escribe tu nombre o alias.",
-        errorContact: "Escribe un email o Discord válido.",
-        errorRole: "Selecciona un rol.",
-        errorMessage: "Cuéntanos un poco más (mínimo 10 caracteres).",
-      },
       footer: {
         tagline: "Estudio independiente de juegos de Roblox.",
         legalNotice: "Aviso legal",
@@ -363,7 +326,7 @@ const CONFIG = {
       privacy: {
         title: "Privacidad",
         paragraphs: [
-          "Esta web no te pide datos personales ni tiene formularios activos. Si nos escribes por Instagram o YouTube, se aplica la política de privacidad de esa plataforma.",
+          "Esta web no te pide datos personales ni tiene formularios. Si nos escribes por Instagram o YouTube, se aplica la política de privacidad de esa plataforma.",
           "No vendemos ni compartimos con terceros lo que nos cuentes por mensaje. Puedes pedirnos que lo borremos por la misma vía.",
           "Este sitio no usa cookies de seguimiento ni analítica de terceros por defecto. Si en el futuro añadimos analítica, actualizaremos esta página.",
         ],
@@ -389,7 +352,7 @@ const CONFIG = {
         skins: "Choose a balloon",
         play: "Play",
       },
-      nav: { arenas: "Arenas", skins: "Balloons", videos: "Videos", studio: "Studio", news: "News", community: "Community", play: "Play" },
+      nav: { arenas: "Arenas", skins: "Balloons", videos: "Videos", studio: "Studio", news: "News", play: "Play" },
       hero: {
         title: "The floor falls.<br>You don't.",
         text: "Carry a balloon, push everyone else into the void and hold on while the island breaks apart beneath you. Only one is left.",
@@ -431,28 +394,6 @@ const CONFIG = {
         projectsTitle: "Also on the anvil",
       },
       news: { title: "News", read: "Read" },
-      community: {
-        title: "Forge with us",
-        text: "We're looking for builders, scripters, 3D artists, animators, UI designers, content creators and testers. If you care about the details, we want to meet you.",
-        contact: "Message us on social media and tell us what you've made.",
-        formName: "Name or alias",
-        formNamePlaceholder: "Your Roblox name",
-        formContact: "Email or Discord",
-        formContactPlaceholder: "you@email.com or your username",
-        formRole: "Which role interests you?",
-        formRolePlaceholder: "Select a role",
-        formMessage: "Tell us what you've built",
-        formMessagePlaceholder: "Portfolio, experience, a project you're proud of…",
-        formSubmit: "Send application",
-        formSending: "Sending…",
-        formSent: "Application sent. We will reply to the contact you left us.",
-        formError: "Couldn't send. Try again or message us on social media.",
-        formPrivacy: "We only use your data to reply to your application. No spam.",
-        errorName: "Enter your name or alias.",
-        errorContact: "Enter a valid email or Discord.",
-        errorRole: "Select a role.",
-        errorMessage: "Tell us a bit more (at least 10 characters).",
-      },
       footer: {
         tagline: "Independent Roblox game studio.",
         legalNotice: "Legal notice",
@@ -472,7 +413,7 @@ const CONFIG = {
       privacy: {
         title: "Privacy",
         paragraphs: [
-          "This site doesn't ask for personal data and has no active forms. If you message us on Instagram or YouTube, that platform's privacy policy applies.",
+          "This site doesn't ask for personal data and has no forms. If you message us on Instagram or YouTube, that platform's privacy policy applies.",
           "We don't sell or share what you tell us in messages. You can ask us to delete it the same way.",
           "This site does not use tracking cookies or third-party analytics by default. If we add analytics in the future, we'll update this page.",
         ],
